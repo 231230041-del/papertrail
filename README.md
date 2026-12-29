@@ -17,12 +17,14 @@ Open http://localhost:3000. "Today" is set in `lib/rules.ts`.
 ## Which 10 orders
 Open orders sorted by the earlier of our due date and the customer's needed-by date, then by most stages left. This protects promises and customer plans. It picks badly when a Submitted order is waiting on an outside office: it takes a slot although she can do nothing. A long-late order can also outrank one that could still be saved. Before building more I would ask: which stages can you act on, how long does each take, and is missing a needed-by date worse than missing our target?
 
-## New tool
-TODO: what was new, how I learned it, one thing that confused me.
+## New tools
+TypeScript, React and Prisma were all new to me. I learned by setting up the project with Claude's guidance, running it and reading the main files. Prisma describes the database tables in `prisma/schema.prisma`, and `prisma/seed.ts` loads the sample orders. One thing that confused me: there is no database file in the repository, because `npm install` creates it.
 
 ## How I used AI
-Claude wrote the first version of the code, tests and this README draft.
-TODO: what I checked, and one thing it got wrong or I changed.
+Claude wrote the code, tests and README draft. I installed and ran the project, confirmed that all 4 tests pass on a fresh clone, and checked that the order list opens with late and at-risk labels. Two things from the AI-guided setup did not work at first: the latest Vitest clashed with the project's Node types (fixed by using Vitest 3), and Next.js Cache Components clashed with the code (fixed by turning it off).
 
-## Unfinished, next steps, time spent
-No login, hosting or styling polish. TODO: next steps and hours spent.
+## Unfinished and next steps
+There is no login, hosting or much styling, and tests cover only the business rules. Next I would test the API routes, add search, and ask the operations lead which stages she can act on.
+
+## Time spent
+About 3 hours so far, with a lot of AI help.
